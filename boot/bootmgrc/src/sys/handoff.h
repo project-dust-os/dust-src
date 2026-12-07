@@ -8,7 +8,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
-#include <include/bootinfo.h>
+#include <sys/bootinfo.h>
 
 bool handoff_build(boot_info *bi, uint32_t flags);
 void handoff_dump(const boot_info *bi);

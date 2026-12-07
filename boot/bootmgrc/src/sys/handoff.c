@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <stddef.h>
-#include <include/bootinfo.h>
+#include <sys/bootinfo.h>
 #include <drivers/serial.h>
 #include <lib/fmt.h>
 #include "handoff.h"
