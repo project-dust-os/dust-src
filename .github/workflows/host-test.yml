@@ -1,0 +1,35 @@
+name: Host-Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  host-tests:
+    name: mmap host test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install clang
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang
+
+      - name: Show compiler version
+        run: clang --version
+
+      - name: Build and run test_mmap
+        run: |
+          clang -std=c23 -Wall -Wextra -Werror -Wpedantic \
+            -I boot/bootmgrc \
+            -I boot/bootmgrc/src/mm \
+            -I boot/bootmgrc/include \
+            -idirafter . \
+            boot/bootmgrc/tests/test_mmap.c \
+            boot/bootmgrc/src/mm/mmap.c \
+            -o test_mmap
+          ./test_mmap
