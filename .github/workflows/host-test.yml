@@ -24,12 +24,6 @@ jobs:
 
       - name: Build and run test_mmap
         run: |
-          clang -std=c23 -Wall -Wextra -Werror -Wpedantic \
-            -I boot/bootmgrc \
-            -I boot/bootmgrc/src/mm \
-            -I boot/bootmgrc/include \
-            -idirafter . \
-            boot/bootmgrc/tests/test_mmap.c \
-            boot/bootmgrc/src/mm/mmap.c \
-            -o test_mmap
+          clang -std=c23 -Wall -Wextra -Werror -Wpedantic -I boot/bootmgrc -I boot/bootmgrc/src/mm -I boot/bootmgrc/include
+            -idirafter . boot/bootmgrc/tests/test_mmap.c boot/bootmgrc/src/mm/mmap.c -o test_mmap
           ./test_mmap
