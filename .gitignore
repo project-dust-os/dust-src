@@ -1,6 +1,7 @@
 # ---------------------------------------------------------------------------
 # Build output
 # ---------------------------------------------------------------------------
+/__cmake_systeminformation/
 /build/
 /out/
 obj/
@@ -22,6 +23,8 @@ compile_commands.json
 *.map
 *.sym
 *.lst
+*.exe
+*.dll
 
 # ---------------------------------------------------------------------------
 # Boot images and firmware blobs are build artifacts; they are not tracked.

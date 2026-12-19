@@ -28,11 +28,11 @@ indent_size = 2
 
 [*.cmake]
 indent_style = space
-indent_size = 2
+indent_size = 6
 
 [CMakeLists.txt]
 indent_style = space
-indent_size = 2
+indent_size = 6
 
 [Makefile]
 indent_style = tab
