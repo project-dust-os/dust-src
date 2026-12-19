@@ -21,7 +21,7 @@
 # Security-sensitive code: Owner approval required.
 /kernel/mm/                         @devennw
 /kernel/ke/                         @devennw
-/boot/                              @devennw
+/bootldr/                           @devennw
 /crypto/                            @devennw
 /security/                          @devennw
 
