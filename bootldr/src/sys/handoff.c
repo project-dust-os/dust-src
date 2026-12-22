@@ -130,7 +130,7 @@ void handoff_dump(const boot_info *bi)
 	handoff_dec(bi->fb.fb_height);
 	serial_write("\r\n");
 
-	serial_write("Byte per pixel=");
+	serial_write("Bit per pixel=");
 	handoff_hex(bi->fb.fb_bpp, 8);
 	serial_write("\r\n");
 
