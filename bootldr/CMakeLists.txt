@@ -5,6 +5,7 @@ add_executable(${PROJECT_NAME})
 target_sources(${PROJECT_NAME} PRIVATE
       src/efi.c
       lib/fmt.c
+      lib/acpi.c
       drivers/gop.c
       drivers/serial.c
       src/sys/handoff.c
