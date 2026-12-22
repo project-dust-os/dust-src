@@ -11,6 +11,7 @@
 #include <sys/bootinfo.h>
 #include <drivers/serial.h>
 #include <drivers/gop.h>
+#include <lib/acpi.h>
 
 #define MAX_MAP_ENTRY 512
 #define DESC_MIN 40
@@ -46,8 +47,8 @@ EFI_STATUS EFIAPI efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable
 	    desc_size < DESC_MIN || version != VERSION_EFI || capacity % desc_size != 0) {
 		return EFI_LOAD_ERROR;
 	}
-	count = capacity / desc_size;
 
+	count = capacity / desc_size;
 	if (count == 0 || count > MAX_MAP_ENTRY) {
 		return EFI_LOAD_ERROR;
 	}
@@ -56,12 +57,27 @@ EFI_STATUS EFIAPI efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable
 	if (map_stat != MMAP_OK || written != count) {
 		return EFI_LOAD_ERROR;
 	}
+	bi.fb = (framebuffer){ 0 };
 
 	bool gop = gop_data(bs, &bi.fb);
 	if (!gop) {
 		return EFI_LOAD_ERROR;
 	}
-	handoff_build(&bi, BOOT_FLAG_MMAP_NORMALIZED | BOOT_FLAG_FRAMEBUFFER);
+
+	bool table_acpi = acpi_init((EFI_CONFIGURATION_TABLE *)SystemTable->ConfigurationTable,
+				    SystemTable->NumberOfTableEntries, &bi.fm_table);
+
+	uint32_t hdr_flags = BOOT_FLAG_MMAP_NORMALIZED | BOOT_FLAG_FRAMEBUFFER;
+	if (table_acpi) {
+		uint32_t fm_flags = bi.fm_table.table_flags;
+
+		if (fm_flags & BOOT_FW_RSDP)
+			hdr_flags |= BOOT_FLAG_RSDP;
+
+		if (fm_flags & BOOT_FW_SMBIOS3)
+			hdr_flags |= BOOT_FLAG_SMBIOS;
+	}
+	handoff_build(&bi, hdr_flags);
 
 	bi.mmap.map_addr = (uint64_t)map;
 	bi.mmap.map_bytes = written * BOOT_DESC_SIZE;
