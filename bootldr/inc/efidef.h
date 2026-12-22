@@ -1,7 +1,6 @@
 #ifndef _EFIDEF_H
 #define _EFIDEF_H
 
-#include "x86_64/bind.h"
 #include <stdint.h>
 #include <stddef.h>
 
@@ -33,7 +32,15 @@ typedef struct {
 	uint8_t Pad2;
 } EFI_TIME;
 
-/* ========================= efi_memory_type ==============================
+typedef struct {
+	EFI_GUID VendorGuid;
+	void* VendorTable;
+} EFI_CONFIGURATION_TABLE;
+_Static_assert(offsetof(EFI_CONFIGURATION_TABLE, VendorGuid) == 0);
+_Static_assert(offsetof(EFI_CONFIGURATION_TABLE, VendorTable) == 16);
+_Static_assert(sizeof(EFI_CONFIGURATION_TABLE) == 24);
+
+/* ========================= EFI_MEMORY_TYPE ==============================
  * 1. Preserve the attributes for the given range, regardless of what they may be.
  * 2. EfiConventionalMemory must have the WB, SR, and SW attributes when in use.
  * 3. When allocating EfiConventionalMemory, always set its attributes to WB, SR, and SW.
