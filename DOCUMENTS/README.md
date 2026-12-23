@@ -7,6 +7,7 @@ private and the software is proprietary; see [LICENSE](../LICENSE) and
 | Document | Purpose | Audience |
 | --- | --- | --- |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | What the system is meant to be, what it is now, technical debt, technical decisions D-1 to D-7 | Maintainers, team |
+| [ELD_FORMAT.md](ELD_FORMAT.md) | Draft specification (format version 1) of the ELD kernel image format and ELF conversion rules | Maintainers, bootloader and kernel developers |
 | [IP_POLICY.md](IP_POLICY.md) | Ownership, confidentiality tiers, third-party code, customer licensing, brand, export control, decisions D-8 to D-18 | Owner, team, counsel |
 | [RELEASE_PROCESS.md](RELEASE_PROCESS.md) | Versioning, quality gates, artifact signing, distribution, rollback, release records | Owner, release engineer |
 | [TEAM.md](TEAM.md) | Roles, team size, hiring readiness, access levels, onboarding | Owner, future team |
