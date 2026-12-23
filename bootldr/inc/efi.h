@@ -12,6 +12,4 @@
 #include "efiui.h"
 #include "eficompiler.h"
 
-#include "elf.h"
-
 #endif // _EFI_BOOT_H
